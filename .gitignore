@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.function-bundle/
+.env
+.env.*
+*.local
+.DS_Store

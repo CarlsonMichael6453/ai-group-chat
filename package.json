@@ -1,0 +1,25 @@
+{
+  "name": "ai-group-chat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck:server",
+    "typecheck:server": "node scripts/deno-check.mjs",
+    "bundle:function": "esbuild supabase/functions/group-chat/index.ts --bundle --format=esm --platform=neutral --external:postgres --outfile=.function-bundle/index.ts",
+    "deploy:pages": "npm run build && node scripts/deploy-pages.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "typescript": "5.7.2",
+    "vite": "6.0.7",
+    "vitest": "2.1.8"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.47.10"
+  }
+}
